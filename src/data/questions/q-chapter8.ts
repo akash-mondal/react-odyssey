@@ -1,0 +1,405 @@
+import type { FlashcardQuestion } from '../types'
+
+export const qChapter8: FlashcardQuestion[] = [
+  // ── Error Boundaries ─────────────────────────────────────────
+  {
+    id: 'ch8-q1', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What is an Error Boundary in React?',
+    options: ['A class component that catches JavaScript errors in its child component tree and renders a fallback UI', 'A try/catch block inside a function component', 'A middleware for error handling', 'A browser API for catching errors'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q2', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Which lifecycle methods must a class component implement to become an Error Boundary?',
+    options: ['static getDerivedStateFromError() and/or componentDidCatch()', 'componentDidMount() and componentWillUnmount()', 'shouldComponentUpdate() and getSnapshotBeforeUpdate()', 'render() and constructor()'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q3', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Can Error Boundaries be implemented as function components?',
+    options: ['No -there is no hook equivalent yet; they must be class components', 'Yes -using the useErrorBoundary hook', 'Yes -using try/catch in the render function', 'Yes -using useEffect with a try/catch'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q4', chapterId: 'ch8', difficulty: 'hard',
+    question: 'Which errors do Error Boundaries NOT catch?',
+    options: ['Event handler errors, async code, SSR errors, and errors in the boundary itself', 'Render phase errors', 'Errors in child components', 'Errors from useState'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q5', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is the difference between getDerivedStateFromError and componentDidCatch?',
+    options: ['getDerivedStateFromError is for rendering fallback UI (render phase); componentDidCatch is for logging errors (commit phase)', 'They are identical', 'getDerivedStateFromError is async; componentDidCatch is sync', 'getDerivedStateFromError catches more error types'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q6', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Where should you place Error Boundaries in your app?',
+    options: ['At strategic levels -around routes, features, or widgets -to isolate failures without crashing the whole app', 'Only at the root of the application', 'Around every single component', 'Only around third-party components'],
+    correctIndex: 0,
+  },
+  // ── Portals ──────────────────────────────────────────────────
+  {
+    id: 'ch8-q7', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What is a React Portal?',
+    options: ['A way to render children into a DOM node outside the parent component\'s DOM hierarchy', 'A way to navigate between pages', 'A debugging tool in React DevTools', 'A server-side rendering technique'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q8', chapterId: 'ch8', difficulty: 'easy',
+    question: 'How do you create a Portal?',
+    options: ['ReactDOM.createPortal(child, domNode)', 'React.createPortal(child, domNode)', 'ReactDOM.render(child, domNode)', 'document.createElement("portal")'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q9', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is a common use case for Portals?',
+    options: ['Rendering modals, tooltips, or dropdowns that need to visually break out of a parent\'s overflow:hidden', 'Fetching data from APIs', 'Managing global state', 'Server-side rendering'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q10', chapterId: 'ch8', difficulty: 'hard',
+    question: 'Does a React event fired inside a Portal bubble through the React tree or the DOM tree?',
+    options: ['Through the React component tree -even though the DOM node is elsewhere, events bubble to React ancestors', 'Through the DOM tree only', 'It doesn\'t bubble at all', 'Through both trees simultaneously'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q11', chapterId: 'ch8', difficulty: 'hard',
+    question: 'A modal is rendered via Portal into document.body, but its parent component has an onClick handler. Will the parent catch clicks inside the modal?',
+    options: ['Yes -React events bubble through the React tree, so the parent\'s onClick fires', 'No -the modal is outside the parent\'s DOM subtree', 'Only if event.stopPropagation() is NOT called', 'Only in development mode'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q12', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Can Context values be accessed by components rendered through a Portal?',
+    options: ['Yes -Portals maintain the React tree hierarchy, so Context works normally', 'No -Portals break the Context chain', 'Only if the Provider wraps the portal target DOM node', 'Only with class components'],
+    correctIndex: 0,
+  },
+  // ── forwardRef & useImperativeHandle ─────────────────────────
+  {
+    id: 'ch8-q13', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What does React.forwardRef do?',
+    options: ['Allows a parent to pass a ref through a component to access a child\'s DOM node or instance', 'Forwards props to the next component', 'Creates a ref automatically', 'Forwards errors to an Error Boundary'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q14', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Why is forwardRef needed instead of just passing ref as a prop?',
+    options: ['ref is a reserved prop that React handles specially -it isn\'t forwarded to the component as a normal prop', 'ref doesn\'t work with function components', 'Props cannot be objects', 'React forbids passing refs between components'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q15', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What does useImperativeHandle do?',
+    options: ['Customises the value exposed on a ref, limiting what the parent can access', 'Forces a component to update', 'Handles keyboard events imperatively', 'Manages imperative API calls'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q16', chapterId: 'ch8', difficulty: 'hard',
+    question: 'Why would you use useImperativeHandle instead of exposing the raw DOM node?',
+    options: ['To expose only specific methods (like focus or scrollIntoView) without giving full DOM access, maintaining encapsulation', 'To improve performance', 'Because raw DOM nodes can\'t have refs', 'To enable server-side rendering'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q17', chapterId: 'ch8', difficulty: 'hard',
+    question: 'In React 19, what change was made regarding forwardRef?',
+    options: ['ref is available as a regular prop -forwardRef is no longer needed for function components', 'forwardRef was removed entirely with no replacement', 'forwardRef now works with class components only', 'No changes were made to forwardRef'],
+    correctIndex: 0,
+  },
+  // ── React Server Components ──────────────────────────────────
+  {
+    id: 'ch8-q18', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What are React Server Components (RSC)?',
+    options: ['Components that render on the server and send serialised output to the client, with zero client-side JS', 'Components that manage server state', 'Components that only run in Node.js', 'Server-side rendered class components'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q19', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is the main benefit of React Server Components?',
+    options: ['They reduce the client JS bundle size because their code never ships to the browser', 'They make CSS load faster', 'They replace all client components', 'They eliminate the need for a server'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q20', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Can Server Components use useState or useEffect?',
+    options: ['No -they have no client-side lifecycle; hooks like useState and useEffect are client-only', 'Yes -all hooks work in Server Components', 'Only useEffect works', 'Only useState works'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q21', chapterId: 'ch8', difficulty: 'hard',
+    question: 'Can Server Components directly access databases or the filesystem?',
+    options: ['Yes -they run on the server so they can use any Node.js API, database, or filesystem call', 'No -they can only fetch from REST APIs', 'Only through a special RSC API', 'Only if wrapped in an async boundary'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q22', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What format does the server send to the client for Server Component output?',
+    options: ['A special streaming protocol (RSC payload) -a serialised tree of React elements, not HTML', 'Plain HTML strings', 'JSON with component data', 'Binary protobuf messages'],
+    correctIndex: 0,
+  },
+  // ── "use client" Directive ───────────────────────────────────
+  {
+    id: 'ch8-q23', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What does the "use client" directive do?',
+    options: ['Marks a file as a Client Component, meaning it and its imports are included in the client bundle', 'Makes the component render only in the browser', 'Disables server-side rendering', 'Opts into React\'s legacy mode'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q24', chapterId: 'ch8', difficulty: 'medium',
+    question: 'In a Next.js App Router project, are components Server Components or Client Components by default?',
+    options: ['Server Components by default -you must add "use client" to opt into client rendering', 'Client Components by default', 'Neither -you must specify for every file', 'It depends on the file extension'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q25', chapterId: 'ch8', difficulty: 'hard',
+    question: 'Can a Server Component import a Client Component?',
+    options: ['Yes -Server Components can render Client Components as children', 'No -it causes a build error', 'Only if the Client Component has no hooks', 'Only through dynamic import()'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q26', chapterId: 'ch8', difficulty: 'hard',
+    question: 'Can a Client Component import a Server Component?',
+    options: ['No -but it can receive Server Components as children props passed from a Server Component parent', 'Yes -imports work in both directions', 'Only with a special wrapper', 'Only in development mode'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q27', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What does the "use server" directive indicate?',
+    options: ['It marks a function as a Server Action that can be called from the client', 'It makes a component a Server Component', 'It enables server-side rendering', 'It disables client-side JavaScript'],
+    correctIndex: 0,
+  },
+  // ── Concurrent Features ──────────────────────────────────────
+  {
+    id: 'ch8-q28', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What is "concurrent mode" in React 18?',
+    options: ['A set of features that let React prepare multiple UI updates simultaneously without blocking the main thread', 'Running React on multiple CPU cores', 'Rendering two apps at the same time', 'A debugging mode in React DevTools'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q29', chapterId: 'ch8', difficulty: 'medium',
+    question: 'How do you opt into concurrent features in React 18?',
+    options: ['Use createRoot() instead of ReactDOM.render() to enable the concurrent renderer', 'Add a concurrent=true prop to the root', 'Import from react-concurrent', 'Set an environment variable'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q30', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is a "transition" in React 18?',
+    options: ['A non-urgent state update that React can interrupt to keep the UI responsive to urgent updates', 'A CSS animation', 'A page navigation event', 'A state machine transition'],
+    correctIndex: 0,
+  },
+  // ── useTransition ────────────────────────────────────────────
+  {
+    id: 'ch8-q31', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What does useTransition return?',
+    options: ['[isPending, startTransition] -a boolean indicating if the transition is ongoing and a function to start it', 'A single function to start a transition', 'A promise that resolves when the transition completes', 'A ref to the transitioning component'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q32', chapterId: 'ch8', difficulty: 'medium',
+    question: 'When should you use useTransition?',
+    options: ['For state updates that trigger expensive re-renders (e.g. filtering a large list) to keep inputs responsive', 'For all state updates', 'Only for API calls', 'Only for CSS transitions'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q33', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What happens if a user types while a transition is pending?',
+    options: ['React interrupts the transition render and processes the urgent typing update first, then restarts the transition', 'The typing is queued until the transition completes', 'Both updates are processed simultaneously', 'The transition is cancelled permanently'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q34', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is startTransition (the standalone function imported from react)?',
+    options: ['Like useTransition but without the isPending state -useful outside components or when pending state isn\'t needed', 'A function to start CSS transitions', 'A way to transition between routes', 'A function to start animations'],
+    correctIndex: 0,
+  },
+  // ── useDeferredValue ─────────────────────────────────────────
+  {
+    id: 'ch8-q35', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What does useDeferredValue do?',
+    options: ['Returns a deferred copy of a value that lags behind the current value during urgent updates', 'Delays a component from mounting', 'Defers a network request', 'Creates a debounced version of a value'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q36', chapterId: 'ch8', difficulty: 'medium',
+    question: 'How does useDeferredValue differ from debouncing?',
+    options: ['useDeferredValue is integrated with React\'s scheduler -it defers based on render priority, not a fixed timeout', 'They are identical in behavior', 'useDeferredValue uses setTimeout internally', 'Debouncing is always better'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q37', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is a common pattern: useDeferredValue + React.memo?',
+    options: ['Pass the deferred value to a memoised child so the child only re-renders when the deferred value updates, not on every keystroke', 'They cancel each other out', 'React.memo must always wrap useDeferredValue', 'useDeferredValue replaces React.memo'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q38', chapterId: 'ch8', difficulty: 'medium',
+    question: 'When would you choose useDeferredValue over useTransition?',
+    options: ['When you don\'t control the state update (e.g. it comes from a parent prop) and can\'t wrap it in startTransition', 'When you need the isPending flag', 'When the update is urgent', 'When using class components'],
+    correctIndex: 0,
+  },
+  // ── Streaming SSR ────────────────────────────────────────────
+  {
+    id: 'ch8-q39', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is streaming SSR in React 18?',
+    options: ['Sending HTML to the client in chunks as it\'s generated, instead of waiting for the entire page to render', 'Streaming video through React', 'Real-time data via WebSockets', 'Server-sent events for state updates'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q40', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What API enables streaming SSR in React 18?',
+    options: ['renderToPipeableStream (Node.js) and renderToReadableStream (Web Streams)', 'renderToString', 'ReactDOM.render on the server', 'React.lazy on the server'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q41', chapterId: 'ch8', difficulty: 'hard',
+    question: 'How does Suspense interact with streaming SSR?',
+    options: ['Suspense boundaries define streaming points -the shell sends immediately, suspended content streams in later as it resolves', 'Suspense blocks streaming entirely', 'Suspense is ignored during SSR', 'Suspense only works on the client'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q42', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is the advantage of streaming SSR over traditional renderToString?',
+    options: ['Users see content sooner (lower TTFB), and slow components don\'t block fast ones', 'It produces smaller HTML', 'It eliminates the need for hydration', 'It is simpler to implement'],
+    correctIndex: 0,
+  },
+  // ── Hydration ────────────────────────────────────────────────
+  {
+    id: 'ch8-q43', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What is "hydration" in React?',
+    options: ['The process of attaching event handlers and making server-rendered HTML interactive on the client', 'Fetching data from an API', 'Converting CSS to inline styles', 'Loading images lazily'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q44', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What happens if the server-rendered HTML doesn\'t match the client render?',
+    options: ['React logs a hydration mismatch warning and may discard the server HTML and re-render on the client', 'Nothing -React ignores differences', 'The app crashes', 'React patches only the differences silently'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q45', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is "selective hydration" in React 18?',
+    options: ['Hydrating Suspense boundaries independently so users can interact with parts that are ready while others are still loading', 'Hydrating only visible components', 'Skipping hydration for Server Components', 'Hydrating components in order of file size'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q46', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What happens if a user clicks on a not-yet-hydrated Suspense boundary?',
+    options: ['React prioritises hydrating that boundary immediately (event replay) so the click is handled', 'The click is lost', 'The entire page hydrates synchronously', 'An error is thrown'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q47', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What common mistake causes hydration mismatches?',
+    options: ['Using browser-only APIs (like Date.now() or window.innerWidth) during the initial render', 'Using useState', 'Using React.memo', 'Using key props on lists'],
+    correctIndex: 0,
+  },
+  // ── More Advanced Topics ─────────────────────────────────────
+  {
+    id: 'ch8-q48', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is the "use" hook in React 19?',
+    options: ['A hook that can read the value of a Promise or Context, unwrapping them inline during render', 'A hook that replaces useEffect', 'A hook for using Web Components', 'A hook for using CSS modules'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q49', chapterId: 'ch8', difficulty: 'hard',
+    question: 'How does the "use" hook differ from "await" for reading promises?',
+    options: ['use() integrates with Suspense -it suspends the component while the promise is pending, unlike await which blocks execution', 'They behave identically', 'use() only works with rejected promises', 'await is preferred inside components'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q50', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is a Server Action in React?',
+    options: ['An async function that runs on the server but can be called directly from client components via form actions or event handlers', 'A Redux action dispatched on the server', 'An API route handler', 'A cron job running on the server'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q51', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is "progressive enhancement" in the context of Server Actions and forms?',
+    options: ['Forms work even before JavaScript hydrates because the action is a standard HTTP POST to the server', 'Adding CSS animations progressively', 'Loading features based on device capability', 'Enhancing images with lazy loading'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q52', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is the purpose of useOptimistic (or useOptimistic in React 19)?',
+    options: ['Shows an optimistic UI update immediately while an async action is in progress, reverting on failure', 'Optimizes component rendering', 'Prevents pessimistic rendering', 'Caches API responses optimistically'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q53', chapterId: 'ch8', difficulty: 'hard',
+    question: 'In an RSC architecture, what is the "client boundary"?',
+    options: ['The point where "use client" is declared -everything below it in the import graph becomes client code', 'The browser window', 'The edge CDN', 'The boundary between microservices'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q54', chapterId: 'ch8', difficulty: 'medium',
+    question: 'Can you pass a Server Component as a child to a Client Component?',
+    options: ['Yes -by passing it as children from a Server Component parent; the Server Component renders on the server and the result is passed', 'No -Server Components cannot appear inside Client Components', 'Only if the Client Component uses forwardRef', 'Only with dynamic imports'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q55', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What props can be passed from Server Components to Client Components?',
+    options: ['Only serialisable values -strings, numbers, JSON-compatible objects, and special React types like JSX', 'Any JavaScript value including functions and classes', 'Only primitives', 'Only strings'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q56', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is the "shell" in streaming SSR?',
+    options: ['The initial HTML that is sent immediately -containing layout, nav, and Suspense fallbacks for pending content', 'The server\'s operating system shell', 'The outermost component wrapper', 'The browser\'s rendering engine'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q57', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is "island architecture" and how does it relate to RSC?',
+    options: ['Static HTML pages with isolated interactive "islands" of JS -RSC achieves a similar goal by only shipping JS for Client Components', 'Running React on separate servers per component', 'Rendering components in iframes', 'A CSS layout technique using grid islands'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q58', chapterId: 'ch8', difficulty: 'easy',
+    question: 'What does the Suspense component\'s fallback prop accept?',
+    options: ['Any valid React node -typically a loading spinner or skeleton UI', 'Only a string', 'Only a React component', 'Only null'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q59', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What happens if you nest multiple Suspense boundaries?',
+    options: ['Each boundary independently shows its fallback -inner boundaries resolve without affecting outer ones', 'Only the outermost boundary works', 'They merge into one boundary', 'React throws an error for nested Suspense'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q60', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is the "uncanny valley" problem with SSR, and how does streaming SSR address it?',
+    options: ['The page looks interactive but isn\'t (before hydration) -streaming SSR + selective hydration reduce the gap by hydrating critical parts first', 'Server-rendered pages look ugly', 'CSS doesn\'t load during SSR', 'Images are blurry during SSR'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q61', chapterId: 'ch8', difficulty: 'medium',
+    question: 'What is useFormStatus in React?',
+    options: ['A hook that returns the pending status of the parent form, useful for showing loading states on submit buttons', 'A hook for form validation', 'A hook that returns form field values', 'A hook for managing form errors'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q62', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is "partial prerendering" (PPR) in the context of React/Next.js?',
+    options: ['A hybrid approach where static shell HTML is prerendered at build time and dynamic parts stream in at request time', 'Rendering only the above-the-fold content', 'Prerendering pages in a Web Worker', 'Caching API responses at the edge'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q63', chapterId: 'ch8', difficulty: 'medium',
+    question: 'How do Error Boundaries interact with Suspense?',
+    options: ['If a suspended component\'s promise rejects, the error propagates to the nearest Error Boundary, not Suspense', 'Suspense catches all errors automatically', 'Error Boundaries replace Suspense', 'They cannot be used together'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q64', chapterId: 'ch8', difficulty: 'hard',
+    question: 'In an interview, explain the mental model for "Server Components vs Client Components."',
+    options: ['Server Components are for static/data-fetching parts (no interactivity); Client Components are for interactive parts (state, effects, handlers)', 'Server Components are faster; Client Components are slower', 'Server Components replace Client Components entirely', 'They are the same thing with different names'],
+    correctIndex: 0,
+  },
+  {
+    id: 'ch8-q65', chapterId: 'ch8', difficulty: 'hard',
+    question: 'What is "cache" function in React and when would you use it?',
+    options: ['A function that memoises the result of a data-fetching function for the duration of a server render, deduplicating identical calls', 'A wrapper around localStorage', 'A replacement for useMemo on the client', 'A Service Worker caching API'],
+    correctIndex: 0,
+  },
+]

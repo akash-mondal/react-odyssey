@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ============================================
+   REACT ODYSSEY — Warm Duolingo-Inspired Theme
+   Light base, bold flat colors, playful energy
+   ============================================ */
+
+@theme {
+  --font-display: 'Baloo 2', cursive;
+  --font-body: 'Nunito', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* === Brand Colors — Duolingo-inspired flat brights === */
+  --color-brand-green: #58CC02;
+  --color-brand-green-dark: #46A302;
+  --color-brand-green-light: #7ED321;
+
+  --color-brand-blue: #1CB0F6;
+  --color-brand-blue-dark: #1899D6;
+
+  --color-brand-purple: #A855F7;
+  --color-brand-purple-dark: #8B3FCF;
+
+  --color-brand-orange: #FF9600;
+  --color-brand-orange-dark: #E07800;
+
+  --color-brand-red: #FF4B4B;
+  --color-brand-red-dark: #E02B2B;
+
+  --color-brand-gold: #FFC800;
+
+  /* === Surface Colors — warm, off-white base === */
+  --color-surface-base: #F7F7F0;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #EDEDDE;
+  --color-surface-overlay: #E8E8D8;
+  --color-surface-hover: #F0F0E4;
+
+  /* === Text Colors — warm, not pure black === */
+  --color-text-primary: #3C3C3C;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #9B9B8E;
+  --color-text-inverse: #FFFFFF;
+
+  /* === Border Colors === */
+  --color-border-default: #E0E0D0;
+  --color-border-light: #EBEBDB;
+  --color-border-active: #58CC02;
+
+  /* === Shadows — solid bottom borders, Duolingo-style === */
+  --shadow-card: 0 2px 0 #DDDDD0;
+  --shadow-card-hover: 0 1px 0 #DDDDD0;
+  --shadow-btn-green: 0 4px 0 var(--color-brand-green-dark);
+  --shadow-btn-blue: 0 4px 0 var(--color-brand-blue-dark);
+  --shadow-btn-red: 0 4px 0 var(--color-brand-red-dark);
+  --shadow-btn-purple: 0 4px 0 var(--color-brand-purple-dark);
+  --shadow-btn-orange: 0 4px 0 var(--color-brand-orange-dark);
+}
+
+/* === Global Resets === */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* === Scrollbar — subtle === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+::selection {
+  background: rgba(88, 204, 2, 0.2);
+  color: var(--color-text-primary);
+}
+
+/* === Keyframe Animations — only what's actually used === */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Focus styles — visible, consistent === */
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+/* === Skip to content === */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-brand-blue);
+  color: white;
+  font-weight: bold;
+  border-radius: 0 0 8px 0;
+  font-family: var(--font-display);
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  left: 0;
+  top: 0;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
